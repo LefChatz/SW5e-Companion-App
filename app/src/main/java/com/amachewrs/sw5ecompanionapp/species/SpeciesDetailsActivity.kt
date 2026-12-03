@@ -18,8 +18,8 @@ import com.amachewrs.sw5ecompanionapp.R
 import com.amachewrs.sw5ecompanionapp.databinding.SpeciesDetailsBinding
 import com.amachewrs.sw5ecompanionapp.databinding.SpeciesInfoTemplateBinding
 import com.amachewrs.sw5ecompanionapp.species.speciesadapter.Specie
-import com.amachewrs.sw5ecompanionapp.species.speciesadapter.getImageID
 import com.amachewrs.sw5ecompanionapp.species.speciesadapter.ensureNotEmpty
+import com.amachewrs.sw5ecompanionapp.species.speciesadapter.getImageID
 import kotlin.math.absoluteValue
 
 class SpeciesDetailsActivity : AppCompatActivity() , GestureDetector.OnGestureListener {
@@ -100,6 +100,17 @@ class SpeciesDetailsActivity : AppCompatActivity() , GestureDetector.OnGestureLi
                 infoBinding.speciesHomeworldHeader.text = infoBinding.speciesLanguageHeader.text
                 tableTextArray = tableTextArray.subtract(setOf(infoBinding.speciesLanguage)).toTypedArray()
                 (infoBinding.speciesLanguageRow.parent as ViewGroup).removeView(infoBinding.speciesLanguageRow)}
+            5,6,7,8->{infoBinding.speciesNameTable.removeViews(2,1)
+                val headers = when(specie.specieInfoType){
+                        5-> listOf(getString(R.string.species_first_names),getString(R.string.species_surnames))
+                        6-> listOf(getString(R.string.species_birth_names),getString(R.string.species_nicknames))
+                        7-> listOf(getString(R.string.species_first_names),getString(R.string.species_epithets))
+                        8-> listOf(getString(R.string.species_first_names),getString(R.string.species_kajidic_names))
+                        else -> listOf(getString(R.string.error_please_report_this),getString(R.string.error_please_report_this))
+                    }
+                infoBinding.speciesMaleNamesHeader.text = headers[0]
+                infoBinding.speciesFemaleNamesHeader.text = headers[1]
+            }
         }
         for (i in specie.infoTextHeap.indices){
             tableTextArray[i].text=specie.infoTextHeap.pop()

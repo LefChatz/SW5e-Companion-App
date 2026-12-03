@@ -524,4 +524,10 @@
     <string name="species_droid_appearance">appearance</string>
     <string name="species_droid_manufacturer">manufacturer:</string>
     <string name="species_droid_colour_scheme">Colour Scheme:</string>
+    <string name="species_first_names">First names:</string>
+    <string name="species_surnames">Surnames:</string>
+    <string name="species_birth_names">Birth names:</string>
+    <string name="species_nicknames">Nicknames:</string>
+    <string name="species_epithets">Epithets:</string>
+    <string name="species_kajidic_names">Kajidic names:</string>
 </resources>
